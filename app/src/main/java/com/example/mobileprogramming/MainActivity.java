@@ -1,8 +1,15 @@
 package com.example.mobileprogramming;
 
 import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -30,5 +37,33 @@ public class MainActivity extends AppCompatActivity {
 
         //- Insets represent the areas of the screen occupied by system UI
         //- elements like the status bar, navigation bar, and gesture insets.
+
+        Button btn  = findViewById(R.id.btn);
+        registerForContextMenu(btn);
+    }
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.context_menu, menu);
+    }
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        int itemId = item.getItemId();
+        if(itemId == R.id.menu_rename){
+            Toast.makeText(this, "Rename Button selected", Toast.LENGTH_SHORT).show();
+            return true;
+        }else if(itemId == R.id.menu_copy){
+            Toast.makeText(this, "Copy Button Text selected", Toast.LENGTH_SHORT).show();
+            return true;
+        }else if(itemId == R.id.menu_disable){
+            Toast.makeText(this, "Disable Button selected", Toast.LENGTH_SHORT).show();
+            return true;
+        }else {
+            return super.onContextItemSelected(item);
+        }
     }
 }
